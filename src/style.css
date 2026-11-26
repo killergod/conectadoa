@@ -1,106 +1,394 @@
-/* Configurações gerais */
+/* Identidade visual do ConectaDoa */
+:root {
+  --verde: #185940;
+  --verde-escuro: #10432f;
+  --verde-claro: #e8f3ed;
+  --fundo: #eef4f0;
+  --branco: #ffffff;
+  --texto: #26332d;
+  --texto-secundario: #64748b;
+  --borda: #d5e1da;
+  --vermelho: #b91c1c;
+  --sombra: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+/* Configuracoes gerais */
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f0f5f2;
-    color: #333;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--fundo);
+  color: var(--texto);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h2,
+h3,
+h4 {
+  color: var(--verde);
+}
+
+/* Cabecalho */
+.topo {
+  background: var(--verde);
+  color: var(--branco);
+  padding: 22px 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.marca h1 {
+  font-size: 28px;
+  margin-bottom: 2px;
+}
+
+.marca p {
+  font-size: 14px;
+  margin-bottom: 0;
+  color: #d1e8dc;
+}
+
+/* Menu de navegacao */
+.topo nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.topo nav a {
+  color: var(--branco);
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.topo nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.topo nav a[aria-current="page"] {
+  background: var(--branco);
+  color: var(--verde);
+}
+
+/* Area principal */
 #app {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  flex: 1;
 }
 
-/* Cabeçalho */
-header {
-    background-color: #185c40;
-    color: white;
-    padding: 25px 40px;
+.pagina > h2 {
+  font-size: 26px;
+  margin-bottom: 5px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 28px;
+.pagina > p {
+  color: var(--texto-secundario);
+  margin-bottom: 25px;
 }
 
-/* Conteúdo principal */
-main {
-    flex: 1;
-    text-align: center;
-    padding: 60px 20px;
+/* Organizacao das telas */
+.layout-doadores {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
 }
 
-main h2 {
-    color: #185c40;
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-main p {
-    font-size: 16px;
-    line-height: 1.6;
-}
-
-/* Painel de status */
+/* Cartoes principais */
 .card {
-    background-color: white;
-    max-width: 450px;
-    margin: 35px auto;
-    padding: 30px;
-    border: 1px solid #d5e3da;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    text-align: left;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--sombra);
+  min-width: 0;
 }
 
 .card h3 {
-    margin-top: 0;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #ddd;
-    color: #185c40;
+  font-size: 19px;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
 }
 
-/* Status da API */
-.online {
-    color: #15803d;
-    font-weight: bold;
+/* Formularios */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.offline {
-    color: #b91c1c;
-    font-weight: bold;
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
 }
 
-/* Rodapé */
-footer {
-    background-color: #185c40;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    font-size: 14px;
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: var(--branco);
+  color: var(--texto);
+  font: inherit;
+  font-weight: normal;
 }
 
-/* Adaptação para celulares */
-@media (max-width: 600px) {
-    header {
-        padding: 20px;
-        text-align: center;
-    }
+textarea {
+  resize: vertical;
+}
 
-    main {
-        padding: 30px 15px;
-    }
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--verde);
+  outline-offset: 1px;
+}
 
-    main h2 {
-        font-size: 24px;
-    }
+/* Botoes */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-    .card {
-        padding: 20px;
-    }
+.btn {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn.primario {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+.btn.primario:hover {
+  background: var(--verde-escuro);
+}
+
+.btn.secundario {
+  background: var(--verde-claro);
+  color: var(--verde);
+  border-color: var(--borda);
+}
+
+.btn.secundario:hover {
+  background: #d3e8dc;
+}
+
+.btn.perigo {
+  background: #fef2f2;
+  color: var(--vermelho);
+  border-color: #fecaca;
+}
+
+.btn.perigo:hover {
+  background: #fee2e2;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+nav a:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Listas de doadores e doacoes */
+#lista-doadores,
+#lista-doacoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+
+#total-doadores,
+#total-doacoes {
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.cartao-doador,
+.cartao-doacao {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fafffc;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cartao-doador h4,
+.cartao-doacao h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.cartao-doador p,
+.cartao-doacao p {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.cartao-doador .acoes {
+  margin-top: 15px;
+}
+
+/* Formulario de doacoes */
+fieldset {
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 0;
+}
+
+legend {
+  color: var(--verde);
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+#itens-doacao {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.linha-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+  padding: 12px;
+  background: var(--fundo);
+  border-radius: 6px;
+}
+
+.lista-itens {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.lista-itens li {
+  margin-bottom: 5px;
+}
+
+/* Mensagens do sistema */
+.mensagem {
+  margin-top: 15px;
+  margin-bottom: 0;
+  border-radius: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.mensagem:empty {
+  display: none;
+}
+
+.mensagem.sucesso {
+  padding: 12px;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.mensagem.erro {
+  padding: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--vermelho);
+}
+
+/* Rodape */
+.rodape {
+  background: var(--verde);
+  color: var(--branco);
+  padding: 18px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+/* Responsividade para tablets */
+@media (min-width: 720px) {
+  .topo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  #app {
+    padding: 35px;
+  }
+
+  #lista-doadores,
+  #lista-doacoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .linha-item {
+    grid-template-columns: minmax(0, 1fr) 120px auto;
+  }
+}
+
+/* Responsividade para computadores */
+@media (min-width: 960px) {
+  .layout-doadores {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  #lista-doadores,
+  #lista-doacoes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #app {
+    padding: 40px;
+  }
 }

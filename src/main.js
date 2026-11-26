@@ -1,56 +1,50 @@
 import "./style.css";
+import { renderizarDoadores } from "./pages/doadores.js";
+import { renderizarDoacoes } from "./pages/doacoes.js";
 
-document.querySelector("#app").innerHTML = `
-    <header>
-        <h1>ConectaDoa</h1>
-    </header>
+const app = document.querySelector("#app");
 
-    <main>
-        <h2>Sistema de Gestão de Doações</h2>
+// Rotas do sistema
+const rotas = {
+  "#/doadores": renderizarDoadores,
+  "#/doacoes": renderizarDoacoes,
+};
 
-        <p>Organização e controle de doações para ONGs.</p>
+// Controlar a navegacao entre as telas
+async function navegar() {
+  const hash = window.location.hash;
 
-        <section class="card">
-            <h3>Status do sistema</h3>
+  const rota = Object.hasOwn(rotas, hash) ? hash : "#/doadores";
 
-            <p id="status">Consultando API...</p>
-            <p id="aplicacao"></p>
-            <p id="hora"></p>
-        </section>
-    </main>
-
-    <footer>
-        Projeto Integrador Extensionista II - ADS
-    </footer>
-`;
-
-async function verificarAPI() {
-    try {
-        const resposta = await fetch("/api/health");
-
-        if (!resposta.ok) {
-            throw new Error("Falha na comunicação com a API");
-        }
-
-        const dados = await resposta.json();
-
-        document.querySelector("#status").textContent =
-            "Status da API: " + dados.status;
-
-        document.querySelector("#status").className = "online";
-
-        document.querySelector("#aplicacao").textContent =
-            "Aplicação: " + dados.app;
-
-        document.querySelector("#hora").textContent =
-            "Data e hora: " + new Date(dados.hora).toLocaleString("pt-BR");
-
-    } catch (erro) {
-        document.querySelector("#status").textContent =
-            "Status da API: indisponível";
-
-        document.querySelector("#status").className = "offline";
+  // Destacar o menu selecionado
+  document.querySelectorAll("nav a").forEach((link) => {
+    if (link.getAttribute("href") === rota) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
     }
+  });
+
+  // Limpar o conteudo anterior
+  app.replaceChildren();
+
+  try {
+    await rotas[rota](app);
+  } catch (erro) {
+    const mensagem = document.createElement("p");
+
+    mensagem.className = "mensagem erro";
+    mensagem.textContent = erro.message;
+    mensagem.setAttribute("role", "alert");
+
+    app.replaceChildren(mensagem);
+  }
 }
 
-verificarAPI();
+// Identificar mudancas no endereco
+window.addEventListener("hashchange", () => {
+  void navegar();
+});
+
+// Carregar a tela inicial
+void navegar();

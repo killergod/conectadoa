@@ -4,58 +4,58 @@ const FORMATO_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 // Validacao dos dados do doador
 export function validarDoador(dados = {}) {
-    const { nome, email, telefone } = dados;
+  const { nome, email, telefone } = dados;
 
-    if (typeof nome !== "string" || nome.trim() === "") {
-        return "Nome é obrigatório";
-    }
+  if (typeof nome !== "string" || nome.trim() === "") {
+    return "Nome é obrigatório";
+  }
 
-    if (nome.length > 150) {
-        return "Nome deve ter no máximo 150 caracteres";
-    }
+  if (nome.length > 150) {
+    return "Nome deve ter no máximo 150 caracteres";
+  }
 
-    if (email && !FORMATO_EMAIL.test(email)) {
-        return "E-mail inválido";
-    }
+  if (email && !FORMATO_EMAIL.test(email)) {
+    return "E-mail inválido";
+  }
 
-    if (telefone && String(telefone).length > 20) {
-        return "Telefone deve ter no máximo 20 caracteres";
-    }
+  if (telefone && String(telefone).length > 20) {
+    return "Telefone deve ter no máximo 20 caracteres";
+  }
 
-    return null;
+  return null;
 }
 
 // Validacao dos dados da doacao
 export function validarDoacao(dados = {}) {
-    const { id_doador, data_doacao, itens } = dados;
+  const { id_doador, data_doacao, itens } = dados;
 
-    if (!Number.isInteger(id_doador)) {
-        return "id_doador é obrigatório e deve ser um número inteiro";
+  if (!Number.isInteger(id_doador)) {
+    return "id_doador é obrigatório e deve ser um número inteiro";
+  }
+
+  if (!FORMATO_DATA.test(data_doacao ?? "")) {
+    return "data_doacao deve estar no formato AAAA-MM-DD";
+  }
+
+  if (!Array.isArray(itens) || itens.length === 0) {
+    return "Informe pelo menos um item";
+  }
+
+  for (const item of itens) {
+    if (!Number.isInteger(item.id_item)) {
+      return "Cada item precisa de um id_item inteiro";
     }
 
-    if (!FORMATO_DATA.test(data_doacao ?? "")) {
-        return "data_doacao deve estar no formato AAAA-MM-DD";
+    if (!Number.isInteger(item.quantidade) || item.quantidade < 1) {
+      return "A quantidade deve ser um inteiro maior que zero";
     }
+  }
 
-    if (!Array.isArray(itens) || itens.length === 0) {
-        return "Informe pelo menos um item";
-    }
+  const ids = itens.map((item) => item.id_item);
 
-    for (const item of itens) {
-        if (!Number.isInteger(item.id_item)) {
-            return "Cada item precisa de um id_item inteiro";
-        }
+  if (new Set(ids).size !== ids.length) {
+    return "O mesmo item aparece mais de uma vez";
+  }
 
-        if (!Number.isInteger(item.quantidade) || item.quantidade < 1) {
-            return "A quantidade deve ser um inteiro maior que zero";
-        }
-    }
-
-    const ids = itens.map((item) => item.id_item);
-
-    if (new Set(ids).size !== ids.length) {
-        return "O mesmo item aparece mais de uma vez";
-    }
-
-    return null;
+  return null;
 }

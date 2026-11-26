@@ -11,21 +11,21 @@ app.use(express.json());
 
 // Verificar o funcionamento da API e do banco
 app.get("/api/health", async (req, res) => {
-    let banco = "ok";
+  let banco = "ok";
 
-    try {
-        await db.query("SELECT 1");
-    } catch (erro) {
-        banco = "sem conexão";
-        console.error("Erro na conexão com o banco:", erro.message);
-    }
+  try {
+    await db.query("SELECT 1");
+  } catch (erro) {
+    banco = "sem conexão";
+    console.error("Erro na conexão com o banco:", erro.message);
+  }
 
-    res.json({
-        status: "ok",
-        banco,
-        app: "ConectaDoa",
-        hora: new Date().toISOString()
-    });
+  res.json({
+    status: "ok",
+    banco,
+    app: "ConectaDoa",
+    hora: new Date().toISOString(),
+  });
 });
 
 // Rotas do sistema
@@ -35,22 +35,22 @@ app.use("/api/doacoes", doacoes);
 
 // Tratamento de erros
 app.use((erro, req, res, _next) => {
-    if (erro.type === "entity.parse.failed") {
-        return res.status(400).json({
-            erro: "JSON inválido no corpo da requisição"
-        });
-    }
-
-    console.error(erro);
-
-    res.status(500).json({
-        erro: "Erro interno no servidor"
+  if (erro.type === "entity.parse.failed") {
+    return res.status(400).json({
+      erro: "JSON inválido no corpo da requisição",
     });
+  }
+
+  console.error(erro);
+
+  res.status(500).json({
+    erro: "Erro interno no servidor",
+  });
 });
 
 // Iniciar o servidor
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    console.log(`API rodando em http://localhost:${PORT}`);
+  console.log(`API rodando em http://localhost:${PORT}`);
 });
