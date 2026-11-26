@@ -1,0 +1,110 @@
+### ConectaDoa - Testes da API
+
+@api = http://localhost:3000/api
+
+### 01 - Verificar API e banco de dados (200)
+GET {{api}}/health
+
+### 02 - Listar doadores (200)
+GET {{api}}/doadores
+
+### 03 - Buscar doador pelo ID (200)
+GET {{api}}/doadores/1
+
+### 04 - Buscar doador inexistente (404)
+GET {{api}}/doadores/999
+
+### 05 - Cadastrar novo doador (201)
+# @name cadastroDoador
+POST {{api}}/doadores
+Content-Type: application/json
+
+{
+    "nome": "Beatriz Ramos",
+    "email": "beatriz@exemplo.com",
+    "telefone": "(11) 96666-1003"
+}
+
+### 06 - Cadastrar doador sem nome (400)
+POST {{api}}/doadores
+Content-Type: application/json
+
+{
+    "email": "sem.nome@exemplo.com"
+}
+
+### 07 - Cadastrar e-mail duplicado (409)
+POST {{api}}/doadores
+Content-Type: application/json
+
+{
+    "nome": "Beatriz Ramos",
+    "email": "beatriz@exemplo.com"
+}
+
+### 08 - Editar doador cadastrado no teste 05 (200)
+PUT {{api}}/doadores/{{cadastroDoador.response.body.id_doador}}
+Content-Type: application/json
+
+{
+    "nome": "Beatriz Ramos Silva",
+    "email": "beatriz@exemplo.com",
+    "telefone": "(11) 96666-2000"
+}
+
+### 09 - Excluir doador cadastrado no teste 05 (204)
+DELETE {{api}}/doadores/{{cadastroDoador.response.body.id_doador}}
+
+### 10 - Excluir doador que possui doacoes (409)
+DELETE {{api}}/doadores/1
+
+### 11 - Listar itens (200)
+GET {{api}}/itens
+
+### 12 - Listar doacoes (200)
+GET {{api}}/doacoes
+
+### 13 - Registrar nova doacao (201)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{
+    "id_doador": 2,
+    "data_doacao": "2026-11-26",
+    "observacao": "Doacao de teste",
+    "itens": [
+        {
+            "id_item": 1,
+            "quantidade": 4
+        },
+        {
+            "id_item": 4,
+            "quantidade": 6
+        }
+    ]
+}
+
+### 14 - Registrar doacao sem itens (400)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{
+    "id_doador": 2,
+    "data_doacao": "2026-11-26",
+    "itens": []
+}
+
+### 15 - Registrar doacao com quantidade invalida (400)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{
+    "id_doador": 2,
+    "data_doacao": "2026-11-26",
+    "itens": [
+        {
+            "id_item": 1,
+            "quantidade": 0
+        }
+    ]
+}
